@@ -84,8 +84,8 @@ function SearchService:FindBestRecipes()
     self._filteredRecipes = self._recipe:FilterByComponents( drumRequiredComponents, totalDrumsCount )
     
     local linesAvailability = {
-        plusOne  = avatar.IsAlchemyLineAvailable( 1 ) and {} or nil,
-        zero     = {},
+        plusOne = avatar.IsAlchemyLineAvailable( 1 ) and {} or nil,
+        zero = {},
         minusOne = avatar.IsAlchemyLineAvailable( -1 ) and {} or nil,
     }
     

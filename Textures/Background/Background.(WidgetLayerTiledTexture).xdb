@@ -5,7 +5,7 @@
 	<BlendEffect>BLEND_EFFECT_ALPHABLND</BlendEffect>
 	<flatPlacement>false</flatPlacement>
 	<lazyLoad>false</lazyLoad>
-	<textureItem href="Background.(UISingleTexture).xdb" />
+	<textureItem href="Texture/Texture.(UISingleTexture).xdb" />
 	<Layout>
 		<LeftX>10</LeftX>
 		<MiddleX>108</MiddleX>

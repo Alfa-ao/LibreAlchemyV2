@@ -11,10 +11,10 @@
 	<disableLODControl>false</disableLODControl>
 	<alphaTex>true</alphaTex>
 	<binaryFileSize>698</binaryFileSize>
-	<binaryFile href="Background.(UITexture).bin" />
+	<binaryFile href="Texture.(UITexture).bin" />
 	<binaryFileSize2>0</binaryFileSize2>
 	<binaryFile2 href="" />
-	<sourceFile href="Background.tga" />
+	<sourceFile href="Texture.tga" />
 	<sourceFileCRC>-1789086952</sourceFileCRC>
 	<wrap>false</wrap>
 	<atlasPart>true</atlasPart>

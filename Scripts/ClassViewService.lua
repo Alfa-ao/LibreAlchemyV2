@@ -139,12 +139,12 @@ function ViewService:FormatResults( found, maxDisplay, drumsCount )
             name = foundResult.recipe.name,
         }
         
-        if currentRecipeName == foundResult.recipe.name then
-            lineBulbs:SetClassVal( "class1", "alchemy-yellow-text" )
-        end
-        
         for drumIndex = 1, drumsCount do
             lineBulbs:SetVal( "bulb" .. drumIndex, string.format( "% d", foundResult.shifts[ drumIndex ] ) )
+        end
+        
+        if currentRecipeName == foundResult.recipe.name then
+            lineBulbs:SetClassVal( "class1", "alchemy-yellow-text" )
         end
 		
         table.insert( linesData, lineBulbs )

@@ -17,7 +17,5 @@
             <Size>100</Size>
         </Y>
     </Placement>
-	<PickChildrenOnly>false</PickChildrenOnly>
-	<TransparentInput>false</TransparentInput>
 	<border href="Border.(WidgetPanel).xdb" />
 </WidgetTextContainer>

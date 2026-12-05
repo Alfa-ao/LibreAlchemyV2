@@ -15,7 +15,7 @@ ClassRecipeService.lua - Сервис для работы с рецептами 
 
 Class( "RecipeService" )
 
--- [I] Сбор компонентов из барабанов.
+-- Сбор компонентов из барабанов.
 local function collectDrumComponents( includeShifts, maxCorrections, drumsCount, drumSize )
     local availableComponents = {}
     local filledDrumsCount = 0

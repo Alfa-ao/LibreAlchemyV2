@@ -1,7 +1,6 @@
 --------------------------------------------------------------------------------
 -- ClassAlchemy.lua
 --------------------------------------------------------------------------------
--- get widget from path "Parent.Child.Name"
 local function ChildPath( widget, path )
     for part in string.gmatch( path, "[^.]+" ) do
         widget = widget:GetChildChecked( part )
@@ -80,15 +79,12 @@ end
 --- @param params table { isSuccess: boolean }
 --------------------------------------------------------------------------------
 function Alchemy:OnCanceled( params )
+	DebugService.LogGeneral( "EVENT_ALCHEMY_CANCELED", { "params: { isSuccess: boolean }", params } )
+	
     -- Fix: 17.0.01.37 params.isSuccess: number(0/1)
     if not params.isSuccess or params.isSuccess == 0 then
         self:Activate( false )
     end
-    
-    DebugService.LogGeneral(
-        "EVENT_ALCHEMY_CANCELED",
-        { "params: { isSuccess: boolean }", params }
-    )
 end
 --------------------------------------------------------------------------------
 --- Подсказка "Возможно, есть рецепты"
@@ -280,7 +276,7 @@ end
 --- Начальное центрирование панели подсказки
 function Alchemy:PosCenterPanel()
     local plc = self.wtTextContainer:GetPlacementPlain()
-    self.wtTextContainer:SetPlacementPlain{
+    self.wtTextContainer:SetPlacementPlain {
         posX = CONFIG.GUI.POS_X,
         posY = CONFIG.GUI.SIZE_Y / 2 + plc.sizeY / 2,
     }

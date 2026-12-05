@@ -8,9 +8,9 @@
 
 ## Возможности
 
-- **Перетаскиваемое окно подсказки** - можно свободно перемещать по экрану, позиция сохраняется между сессиями.
+- **Перетаскиваемое окно подсказки**
 - **Визуальная индикация** - текущий рецепт подсвечивается жёлтым цветом в списке результатов.
-- **Локализация** - поддержка `ru` и `eng` языков.
+- **Локализация** - `ru` и `eng`.
 
 ## Установка
 
@@ -21,8 +21,7 @@
 Аддон использует кастомное расположение кнопок барабанов для удобства. Для возврата к стандартному интерфейсу игры:
 
 1. Открыть файл `LibreAlchemyV2\Scripts\Config.lua`.
-2. Изменить параметр `ENABLE_CUSTOM_LAYOUT = true` на `ENABLE_CUSTOM_LAYOUT = false`.
-3. Перезапустить **игру**.
+2. Изменить параметр `ENABLE_CUSTOM_LAYOUT` = `true` на `false`.
 
 ## Список изменений
 
@@ -37,7 +36,7 @@
 
 - Draggable hint window with persistent position
 - Current recipe highlighted in yellow
-- Localization: Russian / English
+- Localization: `ru` и `eng`
 
-**Configuration:** To revert to default UI, set `ENABLE_CUSTOM_LAYOUT = false` in `Config.lua` and restart the game.
+**Configuration:** To revert to default UI, set `ENABLE_CUSTOM_LAYOUT = false` in `Config.lua`.
 </details>
