@@ -246,7 +246,7 @@ function Alchemy:SetLines( ... )
     
     self.wtTextContainer:ForceReposition()
     self:UpdateSizePanel()
-    DnDManager:UpdateSavedPlacement( self.wtTextContainer )
+    self.wtTextContainer:UpdateSavedPlacement()
 end
 --------------------------------------------------------------------------------
 --- Обновление размеров панели при смене масштаба / размера окна
