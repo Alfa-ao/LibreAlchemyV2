@@ -4,6 +4,22 @@
 
 
 
+## [v2.5.1](https://github.com/Alfa-ao/LibreAlchemyV2/releases/tag/v2.5.1)
+
+- Классы `ClassGUI` и `ClassEventHandlers` объединены в `ClassAlchemy` с использованием `advWidgetBasicElement`.
+- `Main.lua` сокращён.
+- События разделены на `GetPassiveEventHandlers` и `GetActiveEventHandlers`
+    - `EVENT_AVATAR_ITEM_TAKEN` работает только при открытом окне, проверка видимости из обработчика убрана
+- Добавлен обработчик `EVENT_ADDON_LOAD_STATE_CHANGED` с фильтром `name = ADDON_NAME`, `state = ADDON_STATE_UNLOADING` для перезапуска системного аддона при выгрузке.
+- Дерево виджетов упрощено до `Main` -> `TextContainer`.
+- Добавлен `Widgets/Border.(WidgetPanel).xdb` с отступами `15` для `TextContainer`.
+- Каталог `Locales/` переименован в `Texts/`
+- Текстуры `Background` и `DragResize` переведены на единый `Texture/Texture.*`.
+- Зависимости:
+    - `DnDManager` обновлён до `v1.5.0`
+    - `DebugService` обновлён до `v1.0.1.2`
+
+
 ## [v2.5.0](https://github.com/Alfa-ao/LibreAlchemyV2/releases/tag/v2.5.0)
 
 ### Added
@@ -14,14 +30,14 @@
 ### Changed
 
 - Упрощена архитектура.
-  - Все Lua-скрипты аддона теперь лежат в корне `Scripts/`.
-  - `Scripts/Core/AlchemyInit.lua` заменён на `Scripts/Main.lua`.
-  - Логика поиска `DrumShiftMapper`, `BacktrackingSearchAlgorithm`, `RecipeEvaluator` объединена в один файл `Scripts/ClassSearchService.lua`.
-  - Обработчики событий алхимии и аватара `AlchemyEvents`, `AlchemyAvatarEvents` объединены в `Scripts/ClassEventHandlers.lua`.
-  - Обертки виджетов `WidgetAlchemyV2`, `WidgetTextContainer` объединены в `Scripts/ClassGUI.lua`.
+    - Все Lua-скрипты аддона теперь лежат в корне `Scripts/`.
+    - `Scripts/Core/AlchemyInit.lua` заменён на `Scripts/Main.lua`.
+    - Логика поиска `DrumShiftMapper`, `BacktrackingSearchAlgorithm`, `RecipeEvaluator` объединена в один файл `Scripts/ClassSearchService.lua`.
+    - Обработчики событий алхимии и аватара `AlchemyEvents`, `AlchemyAvatarEvents` объединены в `Scripts/ClassEventHandlers.lua`.
+    - Обертки виджетов `WidgetAlchemyV2`, `WidgetTextContainer` объединены в `Scripts/ClassGUI.lua`.
 - Зависимости.
-  - `DnDManager` Обновлён до версии `v1.4.3.127`.
-  - `DebugService` Обновлён до версии `v1.0.1`.
+    - `DnDManager` Обновлён до версии `v1.4.3.127`.
+    - `DebugService` Обновлён до версии `v1.0.1`.
 - `AddonDesc.(UIAddon).xdb` убран список подключений `/Mods/SampleCommon/CoreScripts/...`. Вместо них используется `useCommonScripts = true`.
 - Структура виджетов изменена на `Main` -> `Panel` -> `Padding` -> `TextContainer`.
 
@@ -104,9 +120,9 @@
 - Добавлен файл стилей `Widgets/Styles.(WidgetCss).xdb` с именем `alchemy-yellow-text` и настройками тега `<alchemy>`.
 - Добавлен метод `AlchemyState:InvalidateReaction()` для корректного сброса флага успешной реакции и результатов поиска.
 - В глобальную таблицу `CONFIG` добавлены секции:
-  - `GUI` (параметры отступов, размеров элементов и позиционирования).
-  - `DND` (параметры `SAVE` и `CURSOR`).
-  - Константа `DELAY_MS_UPDATE` для отложенных вызовов.
+    - `GUI` (параметры отступов, размеров элементов и позиционирования).
+    - `DND` (параметры `SAVE` и `CURSOR`).
+    - Константа `DELAY_MS_UPDATE` для отложенных вызовов.
 
 ### Changed
 - Глобальный рефакторинг архитектуры: отказ от паттернов `Context`, `Manager` и `Bootstrap` в пользу прямой инициализации зависимостей в `AlchemyInit.lua`.
@@ -158,24 +174,24 @@
 ### Added
 - Добавлена библиотека `Libs/DND/src/DnDManager.lua` - ООП-менеджер Drag & Drop.
 - Добавлен класс `AlchemyContext` в `Scripts/Core/AlchemyContext.lua` - единый контекст зависимостей:
-  - `AlchemyState`.
-  - `AlchemyConfig`.
-  - `AlchemyWidgetManager`.
-  - `AlchemyTextFormatter`.
-  - сервисы.
+    - `AlchemyState`.
+    - `AlchemyConfig`.
+    - `AlchemyWidgetManager`.
+    - `AlchemyTextFormatter`.
+    - сервисы.
 - Добавлено использование `AlchemyRelatedTextService` для работы с группой шаблонов `template` (инициализация с параметром `"template"`).
 - Добавлены новые обработчики событий:
-  - `AlchemyDNDEvents` в `Scripts/Handler/Events/AlchemyDNDEvents.lua` для обработки событий `EVENT_DND_*`.
-  - `AlchemyPosEvents` в `Scripts/Handler/Events/AlchemyPosEvents.lua` для обработки события `EVENT_POS_CONVERTER_CHANGED`.
+    - `AlchemyDNDEvents` в `Scripts/Handler/Events/AlchemyDNDEvents.lua` для обработки событий `EVENT_DND_*`.
+    - `AlchemyPosEvents` в `Scripts/Handler/Events/AlchemyPosEvents.lua` для обработки события `EVENT_POS_CONVERTER_CHANGED`.
 - Добавлена отдельная группа локализации `template`:
-  - `Locales/template/Locale.(UIRelatedTexts).xdb`.
-  - `Locales/template/RECIPE_LINE.txt`.
-  - `Locales/template/COLOR_YELLOW_TEXT.txt`.
+    - `Locales/template/Locale.(UIRelatedTexts).xdb`.
+    - `Locales/template/RECIPE_LINE.txt`.
+    - `Locales/template/COLOR_YELLOW_TEXT.txt`.
 - Добавлен шаблон `COLOR_YELLOW_TEXT` для выделения текста жёлтым цветом через `ValuedText`.
 - Добавлено логирование событий `EVENT_DND_PICK_ATTEMPT`, `EVENT_DND_DRAG_TO`, `EVENT_DND_DROP_ATTEMPT`, `EVENT_DND_DRAG_CANCELLED` и `EVENT_POS_CONVERTER_CHANGED`.
 - В `AlchemyInit` добавлено создание и инициализация сервиса `DnDManager` с параметрами:
-  - `autoRegisterEvents = false`.
-  - `defaultCursor = "drag"`.
+    - `autoRegisterEvents = false`.
+    - `defaultCursor = "drag"`.
 - `AlchemyEventManager` теперь принимает список обработчиков и `AlchemyContext`, а также самостоятельно вызывает инициализацию обработчиков через `handler:Init(context)`.
 
 ### Changed
@@ -183,53 +199,53 @@
 - Регистрация Drag & Drop для панели подсказок перенесена из `WidgetDnD` напрямую в `AlchemyAvatarEvents:OnAvatarCreated()` через `services.dnd:Register(...)`.
 - Системное имя виджета Drag & Drop изменено с `"Drag&Drop"` на `"dnd"`.
 - Структура проекта изменена:
-  - `Scripts/Events` переименован в `Scripts/Handler`.
-  - все скрипты событий `*Events.lua` перемещены в `Scripts/Handler/Events`.
-  - `AlchemyEventManager.lua` перемещён в `Scripts/Handler/AlchemyEventManager.lua`.
-  - `EventClassInterface.lua` перемещён в `Scripts/Handler/EventClassInterface.lua`.
-  - `WidgetClassInterface.lua` перемещён из `Scripts/UI/Widgets/WidgetClassInterface.lua` в `Scripts/UI/WidgetClassInterface.lua`.
+    - `Scripts/Events` переименован в `Scripts/Handler`.
+    - все скрипты событий `*Events.lua` перемещены в `Scripts/Handler/Events`.
+    - `AlchemyEventManager.lua` перемещён в `Scripts/Handler/AlchemyEventManager.lua`.
+    - `EventClassInterface.lua` перемещён в `Scripts/Handler/EventClassInterface.lua`.
+    - `WidgetClassInterface.lua` перемещён из `Scripts/UI/Widgets/WidgetClassInterface.lua` в `Scripts/UI/WidgetClassInterface.lua`.
 - Локализация языков `rus` и `eng` перемещена:
-  - из `Locales/rus` в `Locales/lang/rus`.
-  - из `Locales/eng` в `Locales/lang/eng`.
+    - из `Locales/rus` в `Locales/lang/rus`.
+    - из `Locales/eng` в `Locales/lang/eng`.
 - Шаблон `RECIPE_LINE` вынесен из языковой локализации `rus`/`eng` в отдельную группу `Locales/template`.
 - Формат `COUNT_RECIPES` изменён с обычного текста и `string.format` на шаблон `ValuedText`/HTML:
-  - теперь используется тег `<r name="count"/>`.
-  - сообщение формируется через `common.CreateValuedText`.
+    - теперь используется тег `<r name="count"/>`.
+    - сообщение формируется через `common.CreateValuedText`.
 - `AlchemyTextFormatter` переведён на использование `AlchemyContext`.
 - `AlchemyTextFormatter` теперь использует сервис шаблонов (`services.template`) для получения:
-  - `RECIPE_LINE`.
-  - `COLOR_YELLOW_TEXT`.
+    - `RECIPE_LINE`.
+    - `COLOR_YELLOW_TEXT`.
 - Логика подсветки текущего рецепта переведена на шаблон `COLOR_YELLOW_TEXT` вместо хардкода HTML-строки.
 - `WidgetAlchemyV2:GetCurrentRecipeName()` теперь возвращает `WString`, а не строку.
 - Сравнение имени текущего рецепта в `AlchemyTextFormatter` теперь работает с `WString`-значениями.
 - `AlchemyWidgetManager` теперь принимает список виджетов и `AlchemyContext`:
-  - старый вариант инициализации через варарг заменён на передачу контекста.
-  - виджеты инициализируются через `widget:Init(context)`.
+    - старый вариант инициализации через варарг заменён на передачу контекста.
+    - виджеты инициализируются через `widget:Init(context)`.
 - Методы `Init` в виджетах `WidgetPanel`, `WidgetOuText` и `WidgetAlchemyV2` теперь принимают `context` вместо `widgetManager`.
 - `EventClassInterface` изменён:
-  - добавлен контракт `Init(context)`.
-  - удалены поля `_state` и `_config` из базового интерфейса.
+    - добавлен контракт `Init(context)`.
+    - удалены поля `_state` и `_config` из базового интерфейса.
 - Обработчики событий переведены на получение зависимостей через `AlchemyContext`:
-  - `AlchemyEvents`.
-  - `AlchemyAvatarEvents`.
-  - `AlchemyDNDEvents`.
-  - `AlchemyPosEvents`.
+    - `AlchemyEvents`.
+    - `AlchemyAvatarEvents`.
+    - `AlchemyDNDEvents`.
+    - `AlchemyPosEvents`.
 - `AlchemyAvatarEvents` больше не вызывает `services.locale:Init()` в `EVENT_AVATAR_CREATED`. Инициализация локали теперь выполняется централизованно в `AlchemyInit`.
 - `AlchemyEvents` - исправлена проблема с зависшим поздравлением при изменении списка доступных зельев.
 - `AlchemyTextContainerService:SetLines()` больше не автоматически преобразует `string` в `WString`:
-  - использование `userMods.ToWString` для этого сценария помечено как deprecated.
+    - использование `userMods.ToWString` для этого сценария помечено как deprecated.
 - `AlchemyConfig` изменён с `Class` на `Global` (теперь это глобальная таблица конфигурации).
 - `AlchemyRelatedTextService` (бывший `AlchemyLocaleService`) теперь принимает параметр `sysGroup` в `Init`, что позволило использовать его и для `locale`, и для `template`.
 - Обновлены текстовые строки локализации:
-  - `GREETINGS`: `LibreAlchemy` заменён на `LibreAlchemyV2`.
-  - `WELCOME_BACK`: `LibreAlchemy` заменён на `LibreAlchemyV2`.
-  - `CONGRATULATION`: `LibreAlchemy` заменён на `LibreAlchemyV2`.
+    - `GREETINGS`: `LibreAlchemy` заменён на `LibreAlchemyV2`.
+    - `WELCOME_BACK`: `LibreAlchemy` заменён на `LibreAlchemyV2`.
+    - `CONGRATULATION`: `LibreAlchemy` заменён на `LibreAlchemyV2`.
 - Обновлён `AddonDesc.(UIAddon).xdb`:
-  - версия обновлена до `2.2.0`.
-  - изменены пути подключения скриптов.
-  - изменены пути локализации.
-  - добавлена группа локализации `template`.
-  - подключение Drag & Drop теперь указывает на `Libs/DND/src/DnDManager.lua`.
+    - версия обновлена до `2.2.0`.
+    - изменены пути подключения скриптов.
+    - изменены пути локализации.
+    - добавлена группа локализации `template`.
+    - подключение Drag & Drop теперь указывает на `Libs/DND/src/DnDManager.lua`.
 - Инициализация кэша имён компонентов в `AlchemyRecipeService` перенесена в метод `Init`.
 
 ### Removed
@@ -239,15 +255,15 @@
 - Удалён файл `Scripts/Services/AlchemyLocaleService.lua` (заменён универсальным `AlchemyRelatedTextService.lua`).
 - Удалён файл `Scripts/Services/Search/SearchAlgorithmClassInterface.lua` (алгоритм поиска больше не использует этот интерфейс).
 - Удалены локализационные шаблоны `INSTALL_LIB_DND`:
-  - `Locales/eng/INSTALL_LIB_DND.txt`.
-  - `Locales/rus/INSTALL_LIB_DND.txt`.
+    - `Locales/eng/INSTALL_LIB_DND.txt`.
+    - `Locales/rus/INSTALL_LIB_DND.txt`.
 - Удалены записи `INSTALL_LIB_DND` из языковых файлов локализации `Locale.(UIRelatedTexts).xdb`.
 - Удалён `RECIPE_LINE` из языковых групп `eng` и `rus`.
 - Удалены старые пути:
-  - `Scripts/Events/*`.
-  - `Scripts/UI/Widgets/WidgetClassInterface.lua`.
-  - `Locales/rus/*`.
-  - `Locales/eng/*`.
+    - `Scripts/Events/*`.
+    - `Scripts/UI/Widgets/WidgetClassInterface.lua`.
+    - `Locales/rus/*`.
+    - `Locales/eng/*`.
 - Удалено неиспользуемое поле `_mathUtils` из `AlchemySearchService`.
 - Удалено неиспользуемое локальное объявление `local userMods = Facade.AO.userMods` из `Scripts/Facade.lua`.
 
@@ -287,20 +303,20 @@
 
 ### Added
 - Добавлены контракты:
-  - `EventClassInterface.lua`
-  - `SearchAlgorithmClassInterface.lua`
-  - `WidgetClassInterface.lua`
+    - `EventClassInterface.lua`
+    - `SearchAlgorithmClassInterface.lua`
+    - `WidgetClassInterface.lua`
 - Добавлены компоненты поиска:
-  - `BacktrackingSearchAlgorithm` - алгоритм перебора сдвигов каждого барабана на основе сопоставления аспектов компонента с требуемыми компонентами.
-  - `DrumShiftMapper` - создаёт карту всевозможных сдвигов для каждого барабана.
-  - `RecipeEvaluator` - отсекает худшие рецепты.
+    - `BacktrackingSearchAlgorithm` - алгоритм перебора сдвигов каждого барабана на основе сопоставления аспектов компонента с требуемыми компонентами.
+    - `DrumShiftMapper` - создаёт карту всевозможных сдвигов для каждого барабана.
+    - `RecipeEvaluator` - отсекает худшие рецепты.
 - Добавлен `AlchemyWidgetManager`:
-  - регистрирует виджеты с элементами управления.
-  - Также проверяет, что переданный объект реализует интерфейс `WidgetClassInterface` через `InstanceOf`.
+    - регистрирует виджеты с элементами управления.
+    - Также проверяет, что переданный объект реализует интерфейс `WidgetClassInterface` через `InstanceOf`.
 - Добавлены виджетные компоненты:
-  - `WidgetRollsBar`.
-  - `WidgetOuText`.
-  - `WidgetDnD`.
+    - `WidgetRollsBar`.
+    - `WidgetOuText`.
+    - `WidgetDnD`.
 
 ### Changed
 - Изменён интерфейс и расположение кнопок.
@@ -324,8 +340,8 @@
 
 ### Added
 - Добавлена локализация:
-  - `ENG`
-  - `RUS`
+    - `ENG`
+    - `RUS`
 
 ### Changed
 - Все текстовые сообщения из Lua перенесены в локализацию.
@@ -338,12 +354,12 @@
 - Текст с подсказкой теперь можно перемещать по всей области экрана `MainForm`.
 - Добавлен `Debug` событий.
 - Добавлены состояния сообщений:
-  - приветствие при первом открытии окна алхимии.
-  - сообщение при повторном открытии окна алхимии.
-  - сообщение о возможных рецептах при полном заполнении требуемых слотов.
-  - сообщение о неготовых компонентах при недостаточном заполнении слотов.
-  - сообщение об отсутствии рецептов при пустых слотах.
-  - поздравление при получении предмета из результата алхимических реакций.
+    - приветствие при первом открытии окна алхимии.
+    - сообщение при повторном открытии окна алхимии.
+    - сообщение о возможных рецептах при полном заполнении требуемых слотов.
+    - сообщение о неготовых компонентах при недостаточном заполнении слотов.
+    - сообщение об отсутствии рецептов при пустых слотах.
+    - поздравление при получении предмета из результата алхимических реакций.
 
 ### Changed
 - Проведена чистка неиспользуемых участков кода и функций.
